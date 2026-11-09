@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FotoCollage</title><style>
+:root{color-scheme:dark;--bg:#101110;--panel:#1a1b19;--line:#353733;--muted:#a5a69e;--text:#f4f2ec;--accent:#d8c4a1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif}header{height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 clamp(20px,5vw,80px)}.brand{font-size:18px;font-weight:750;letter-spacing:.24em}.brand span{color:var(--accent)}.topnote{font-size:11px;letter-spacing:.2em;color:var(--muted)}main{max-width:1420px;margin:auto;padding:65px clamp(20px,5vw,80px)}.eyebrow{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:700}h1{font-family:Georgia,serif;font-size:clamp(43px,6vw,80px);font-weight:400;letter-spacing:-.05em;line-height:1.08;margin:18px 0 18px}h1 em{color:var(--accent);font-weight:400}.intro{color:var(--muted);line-height:1.7;max-width:590px;margin-bottom:50px}.workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:25px}.sidebar,.stage{border:1px solid var(--line);background:var(--panel);border-radius:6px}.sidebar{padding:26px;align-self:start}.sectiontitle{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:750;margin:0 0 20px}.upload{display:block;cursor:pointer;border:1px dashed #66685f;border-radius:4px;padding:34px 15px;text-align:center;transition:.2s;background:#222420}.upload:hover,.upload.drag{border-color:var(--accent);background:#2b2b26}.upload strong{display:block;font-size:14px;margin:14px 0 7px}.upload small{color:var(--muted);line-height:1.6}.upload input{display:none}.plus{font-size:32px;font-weight:200;color:var(--accent)}.count{font-size:12px;color:var(--muted);margin:15px 0 0}.divider{border:0;border-top:1px solid var(--line);margin:27px 0}.fieldlabel{display:block;font-size:12px;color:#d4d3cd;margin:0 0 12px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{border:1px solid var(--line);background:#242623;color:var(--muted);padding:14px 7px;cursor:pointer;border-radius:3px;font-size:12px}.choice.active{border-color:var(--accent);background:#343329;color:var(--text)}.setting{margin-top:23px}.rangehead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--accent);margin-top:13px}.primary{width:100%;background:var(--accent);border:0;color:#171714;padding:17px;margin-top:27px;font-size:12px;font-weight:800;letter-spacing:.12em;cursor:pointer}.primary:disabled{opacity:.35;cursor:not-allowed}.secondary{background:transparent;color:var(--muted);border:1px solid var(--line);padding:11px 13px;cursor:pointer;font-size:12px}.stage{padding:26px;min-height:540px;display:flex;flex-direction:column}.stagehead{display:flex;justify-content:space-between;align-items:center;gap:15px}.stagehead h2{font-size:12px;letter-spacing:.14em;margin:0}.stagehead span{color:var(--muted);font-size:11px}.preview{flex:1;min-height:390px;display:flex;align-items:center;justify-content:center;margin-top:22px;background:#131411;overflow:auto;padding:28px}.placeholder{text-align:center;color:#85877f}.placeholder .symbol{font-size:48px;color:#65685e}.placeholder p{font-size:13px;line-height:1.7}.preview canvas{display:block;max-width:100%;max-height:650px;object-fit:contain;box-shadow:0 14px 45px #0007}.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.thumb{position:relative;width:70px;height:70px;border:1px solid var(--line)}.thumb img{width:100%;height:100%;object-fit:cover}.thumb button{position:absolute;right:-7px;top:-7px;background:#d8c4a1;border:0;border-radius:50%;width:21px;height:21px;cursor:pointer}.foot{display:flex;justify-content:space-between;gap:20px;color:#777970;font-size:11px;letter-spacing:.08em;margin-top:26px} @media(max-width:900px){.workspace{grid-template-columns:1fr}.stage{min-height:440px}.preview{min-height:300px}main{padding-top:45px}}@media(max-width:480px){header{height:65px}.topnote{display:none}.stage,.sidebar{padding:18px}.preview{padding:12px}.foot{flex-direction:column}}
+.output-size{border:0;padding:0;margin:23px 0 0;min-width:0}
+.output-size legend{padding:0}
+.output-size input[type=number]{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:3px;background:#242623;color:var(--text)}
+.output-size input[type=checkbox]{accent-color:var(--accent);vertical-align:middle}
+.output-size .fieldlabel:last-child{margin-bottom:0}
+.preview canvas[hidden]{display:none}
+.foot a{color:var(--accent)}</style></head><body><header><div class="brand">FotoCollage</div><div class="topnote">THE ART OF COMPOSITION · 01</div></header><main><div class="eyebrow">/ DIGITAL DARKROOM</div><h1>Ogni scatto.<br><em>Una sola storia.</em></h1><p class="intro">Unisci le tue fotografie in una composizione essenziale. Scegli il layout, regola la spaziatura ed esporta il risultato in alta qualità.</p><div class="workspace"><aside class="sidebar"><h2 class="sectiontitle">01 / Le tue fotografie</h2><label class="upload" id="drop"><input id="files" type="file" accept="image/*" multiple><span class="plus">＋</span><strong>Carica le fotografie</strong><small>Trascina qui i file oppure clicca<br>per selezionare 2 o più immagini</small></label><p class="count" id="count">Nessuna fotografia selezionata</p><div class="thumbs" id="thumbs"></div><hr class="divider"><h2 class="sectiontitle">02 / Composizione</h2><label class="fieldlabel">Orientamento</label><div class="choices"><button class="choice active" data-layout="horizontal">▥ &nbsp; Orizzontale</button><button class="choice" data-layout="vertical">▤ &nbsp; Verticale</button></div><div class="setting"><div class="rangehead"><span>Spazio tra le foto</span><span id="gapValue">16 px</span></div><input id="gap" type="range" min="0" max="80" value="16"></div><div class="setting"><label class="fieldlabel" for="background">Colore dello sfondo</label><div class="choices"><button class="choice active" data-bg="#ffffff">◻ &nbsp; Bianco</button><button class="choice" data-bg="#101110">◼ &nbsp; Nero</button></div></div><fieldset class="output-size" id="outputSize" disabled>
+<legend class="fieldlabel">Dimensioni output</legend>
+<div class="choices">
+<label class="fieldlabel">Larghezza (px)<input id="outputWidth" type="number" min="1" max="12000" step="1"></label>
+<label class="fieldlabel">Altezza (px)<input id="outputHeight" type="number" min="1" max="12000" step="1"></label>
+</div>
+<label class="fieldlabel"><input id="lockRatio" type="checkbox" checked> Blocca proporzioni</label>
+</fieldset>
+<button class="primary" id="download" disabled>↓ &nbsp; SCARICA COMPOSIZIONE</button><button class="secondary" id="clear" style="width:100%;margin-top:10px">Rimuovi tutte le foto</button></aside><section class="stage"><div class="stagehead"><h2>03 / ANTEPRIMA</h2><span id="dimensions">IN ATTESA DI IMMAGINI</span></div><div class="preview" id="preview"><div class="placeholder" id="empty"><div class="symbol">▧</div><p>Il tuo prossimo capolavoro inizia qui.<br>Carica almeno due fotografie.</p></div><canvas id="canvas" hidden></canvas></div></section></div><div class="foot"><span>© FotoCollage</span><span>LE TUE FOTO RESTANO SUL TUO DISPOSITIVO</span><a href="https://uran10.github.io/">Visita il mio sito</a></div></main><script>
+const fileInput=document.getElementById('files'),drop=document.getElementById('drop'),thumbs=document.getElementById('thumbs'),count=document.getElementById('count'),canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),empty=document.getElementById('empty'),download=document.getElementById('download'),dimensions=document.getElementById('dimensions'),gapInput=document.getElementById('gap');let photos=[],layout='horizontal',bg='#ffffff';const MAX=12000;
+async function addFiles(files){for(const f of files){if(!f.type.startsWith('image/'))continue;try{const url=URL.createObjectURL(f);const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});photos.push({img,url,name:f.name})}catch(e){alert('Impossibile leggere '+f.name)}}render()}
+function render(){count.textContent=photos.length?`${photos.length} fotograf${photos.length===1?'ia':'ie'} selezionat${photos.length===1?'a':'e'}`:'Nessuna fotografia selezionata';thumbs.replaceChildren();photos.forEach((p,i)=>{const div=document.createElement('div');div.className='thumb';const img=document.createElement('img');img.src=p.url;img.alt=p.name;const btn=document.createElement('button');btn.textContent='×';btn.title='Rimuovi foto';btn.onclick=()=>{URL.revokeObjectURL(p.url);photos.splice(i,1);render()};div.append(img,btn);thumbs.append(div)});renderComposition();
+}
+
+const outputSize = document.getElementById('outputSize');
+const outputWidth = document.getElementById('outputWidth');
+const outputHeight = document.getElementById('outputHeight');
+const lockRatio = document.getElementById('lockRatio');
+const MAX_PIXELS = 65000000;
+let requestedWidth = null;
+let requestedHeight = null;
+let lastEdited = outputWidth;
+
+function renderComposition(activeInput) {
+  const ready = photos.length >= 2;
+  outputSize.disabled = download.disabled = canvas.hidden = !ready;
+  empty.hidden = ready;
+  if (!ready) {
+    outputWidth.value = outputHeight.value = '';
+    dimensions.textContent = 'SERVONO ALMENO 2 FOTO';
+    return;
+  }
+
+  const gap = Number(gapInput.value);
+  const horizontal = layout === 'horizontal';
+  const cross = photos.reduce((max, {img}) =>
+    Math.max(max, horizontal ? img.naturalHeight : img.naturalWidth), 1);
+  const sizes = photos.map(({img}) => ({
+    w: horizontal ? img.naturalWidth * cross / img.naturalHeight : cross,
+    h: horizontal ? cross : img.naturalHeight * cross / img.naturalWidth
+  }));
+  const length = sizes.reduce((sum, size) => sum + (horizontal ? size.w : size.h), 0)
+    + gap * (sizes.length - 1);
+  const w = horizontal ? length : cross;
+  const h = horizontal ? cross : length;
+  const ratio = w / h;
+  let width = requestedWidth ?? w;
+  let height = requestedHeight ?? h;
+  if (lockRatio.checked) {
+    if (lastEdited === outputHeight) width = height * ratio;
+    else height = width / ratio;
+  }
+
+  const limit = Math.min(1, MAX / Math.max(width, height), Math.sqrt(MAX_PIXELS / (width * height)));
+  width = Math.max(1, Math.round(width * limit));
+  height = Math.max(1, Math.min(Math.round(height * limit), Math.floor(MAX_PIXELS / width)));
+  if (activeInput !== outputWidth) outputWidth.value = width;
+  if (activeInput !== outputHeight) outputHeight.value = height;
+
+  canvas.width = width;
+  canvas.height = height;
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, width, height);
+  const scale = Math.min(width / w, height / h);
+  ctx.setTransform(scale, 0, 0, scale, (width - w * scale) / 2, (height - h * scale) / 2);
+  let position = 0;
+  photos.forEach(({img}, i) => {
+    const {w, h} = sizes[i];
+    ctx.drawImage(img, horizontal ? position : 0, horizontal ? 0 : position, w, h);
+    position += (horizontal ? w : h) + gap;
+  });
+  dimensions.textContent = `${width} × ${height} PX`;
+}
+
+for (const input of [outputWidth, outputHeight]) {
+  input.oninput = () => {
+    const value = input.valueAsNumber;
+    if (!Number.isInteger(value) || value < 1) return;
+    lastEdited = input;
+    if (input === outputWidth) requestedWidth = value;
+    else requestedHeight = value;
+    renderComposition(input);
+  };
+  input.onchange = () => renderComposition();
+  input.onblur = () => { input.value = input === outputWidth ? canvas.width : canvas.height; };
+}
+
+lockRatio.onchange = () => {
+  requestedWidth = canvas.width;
+  requestedHeight = canvas.height;
+  renderComposition();
+};
+fileInput.onchange=e=>{addFiles([...e.target.files]);e.target.value=''};['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('drag')}));['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('drag')}));drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{layout=b.dataset.layout;document.querySelectorAll('[data-layout]').forEach(x=>x.classList.toggle('active',x===b));render()});document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{bg=b.dataset.bg;document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('active',x===b));render()});gapInput.oninput=()=>{document.getElementById('gapValue').textContent=gapInput.value+' px';render()};download.onclick=()=>{if(photos.length<2)return;canvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='photo-studio-composizione.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png')};document.getElementById('clear').onclick=()=>{photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];requestedWidth=requestedHeight=null;render()};render();
+</script></body></html>
